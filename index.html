@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de Emails — Outreach</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header__brand">
+        <span class="header__icon">✉</span>
+        <div>
+          <h1>Gerador de Emails</h1>
+          <p class="header__subtitle">Outreach para influenciadores</p>
+        </div>
+      </div>
+      <div class="header__actions" id="headerActions">
+        <button type="button" class="btn btn--secondary" id="btnOpenModal">
+          + Cadastrar aplicativo
+        </button>
+      </div>
+    </header>
+
+    <!-- Abas de navegação -->
+    <nav class="tabs" id="tabsNav">
+      <button type="button" class="tab active" data-tab="generate">Gerador de Mensagens</button>
+      <button type="button" class="tab" data-tab="influencers">Influenciadores</button>
+    </nav>
+
+    <main class="main" id="mainSection">
+      <!-- Aba: Gerar mensagem -->
+      <div class="tab-panel" id="tabGenerate">
+        <section class="card card--generate" id="generateSection">
+          <h2 class="card__title">Gerar mensagem</h2>
+
+          <div class="form-group">
+            <label for="selectApp">Aplicativo</label>
+            <select id="selectApp" class="select">
+              <option value="">Selecione um aplicativo</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Idioma da mensagem</label>
+            <div class="lang-grid" id="langGrid">
+              <button type="button" class="lang-btn active" data-lang="pt">🇧🇷 Português</button>
+              <button type="button" class="lang-btn" data-lang="en">🇺🇸 Inglês</button>
+              <button type="button" class="lang-btn" data-lang="fr">🇫🇷 Francês</button>
+              <button type="button" class="lang-btn" data-lang="es">🇪🇸 Espanhol</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="inputName">Nome do influenciador</label>
+            <input
+              type="text"
+              id="inputName"
+              class="input"
+              placeholder="Ex: Maria Silva"
+              autocomplete="off"
+            >
+          </div>
+
+          <button type="button" class="btn btn--primary btn--full" id="btnGenerate">
+            Gerar Mensagem
+          </button>
+        </section>
+
+        <section class="card card--output" id="outputSection" hidden>
+          <h2 class="card__title">Mensagem gerada</h2>
+
+          <div class="output-block">
+            <label class="output-block__label">Título do email</label>
+            <div class="output-box" id="outputTitle"></div>
+            <button type="button" class="btn btn--secondary btn--full btn--copy" data-copy="outputTitle">
+              Copiar título
+            </button>
+          </div>
+
+          <div class="output-block">
+            <label class="output-block__label">Mensagem</label>
+            <div class="output-box output-box--message" id="outputMessage"></div>
+            <button type="button" class="btn btn--secondary btn--full btn--copy" data-copy="outputMessage">
+              Copiar mensagem
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Aba: Influenciadores (mini CRM) -->
+      <div class="tab-panel tab-panel--influencers" id="tabInfluencers" hidden>
+        <section class="search-bar card" id="searchBar">
+          <label for="inputSearchInfluencer" class="search-bar__label">Pesquisar influenciador</label>
+          <div class="search-bar__input-wrap">
+            <input
+              type="text"
+              id="inputSearchInfluencer"
+              class="input search-bar__input"
+              placeholder="Cole o link do TikTok para verificar se já está cadastrado..."
+              autocomplete="off"
+            >
+          </div>
+          <p class="search-bar__status" id="searchStatus"></p>
+        </section>
+
+        <section class="card card--crm">
+          <div class="crm-header">
+            <h2 class="card__title">Influenciadores</h2>
+            <div class="crm-header__actions">
+              <span class="crm-count" id="crmCount"></span>
+              <button type="button" class="btn btn--secondary" id="btnOpenInfluencerModal">
+                + Cadastrar influenciador
+              </button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="crm-table">
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Email</th>
+                  <th>Link TikTok</th>
+                  <th class="crm-th">
+                    <div class="crm-th__wrap">
+                      <button type="button" class="crm-th__btn" id="btnFilterLang">
+                        Idioma
+                        <span class="crm-th__indicator" id="langFilterIndicator"></span>
+                      </button>
+                      <div class="crm-dropdown" id="langDropdown" hidden>
+                        <button type="button" class="crm-dropdown__item active" data-lang-filter="all">Todos</button>
+                        <button type="button" class="crm-dropdown__item" data-lang-filter="pt">Português</button>
+                        <button type="button" class="crm-dropdown__item" data-lang-filter="en">Inglês</button>
+                        <button type="button" class="crm-dropdown__item" data-lang-filter="fr">Francês</button>
+                        <button type="button" class="crm-dropdown__item" data-lang-filter="es">Espanhol</button>
+                      </div>
+                    </div>
+                  </th>
+                  <th class="crm-th">
+                    <div class="crm-th__wrap">
+                      <button type="button" class="crm-th__btn" id="btnSortViews">
+                        Views
+                        <span class="crm-th__indicator" id="viewsSortIndicator"></span>
+                      </button>
+                      <div class="crm-dropdown" id="viewsDropdown" hidden>
+                        <button type="button" class="crm-dropdown__item active" data-views-sort="">Normal</button>
+                        <button type="button" class="crm-dropdown__item" data-views-sort="asc">Crescente</button>
+                        <button type="button" class="crm-dropdown__item" data-views-sort="desc">Decrescente</button>
+                      </div>
+                    </div>
+                  </th>
+                  <th class="crm-th">
+                    <div class="crm-th__wrap">
+                      <button type="button" class="crm-th__btn" id="btnSortDate">
+                        Data
+                        <span class="crm-th__indicator" id="dateSortIndicator"></span>
+                      </button>
+                      <div class="crm-dropdown" id="dateDropdown" hidden>
+                        <button type="button" class="crm-dropdown__item active" data-date-sort="">Normal</button>
+                        <button type="button" class="crm-dropdown__item" data-date-sort="asc">Crescente</button>
+                        <button type="button" class="crm-dropdown__item" data-date-sort="desc">Decrescente</button>
+                      </div>
+                    </div>
+                  </th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="influencersTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal de cadastro de aplicativo -->
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal" role="dialog" aria-labelledby="modalTitle" aria-modal="true">
+      <div class="modal__header">
+        <h2 id="modalTitle">Cadastrar aplicativo</h2>
+        <button type="button" class="modal__close" id="btnCloseModal" aria-label="Fechar">&times;</button>
+      </div>
+
+      <form id="formApp" class="modal__body">
+        <div class="form-group">
+          <label for="inputAppName">Nome do aplicativo</label>
+          <input type="text" id="inputAppName" class="input" placeholder="Ex: MeuApp Fitness" required>
+        </div>
+
+        <div class="insert-toolbar">
+          <span class="insert-toolbar__label">Inserir variável no texto:</span>
+          <button type="button" class="btn-var" id="btnInsertNome">Nome</button>
+        </div>
+
+        <div class="form-group">
+          <label for="inputEmailTitle">Título do email</label>
+          <input type="text" id="inputEmailTitle" class="input" placeholder="Ex: Parceria com {NOME}" required>
+        </div>
+
+        <div class="form-group">
+          <label for="inputEmailMessage">Mensagem padrão</label>
+          <textarea
+            id="inputEmailMessage"
+            class="textarea"
+            rows="8"
+            placeholder="Olá {NOME}, tudo bem?&#10;&#10;Somos o time do..."
+            required
+          ></textarea>
+          <span class="hint">Use <code>{NOME}</code> onde o nome do influenciador deve aparecer.</span>
+        </div>
+
+        <div class="modal__footer">
+          <button type="button" class="btn btn--ghost" id="btnCancelModal">Cancelar</button>
+          <button type="submit" class="btn btn--primary">Salvar aplicativo</button>
+        </div>
+      </form>
+
+      <div class="apps-list" id="appsList">
+        <h3>Aplicativos cadastrados</h3>
+        <ul id="appsListItems"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de cadastro de influenciador (somente formulário) -->
+  <div class="modal-overlay" id="influencerModalOverlay" hidden>
+    <div class="modal modal--wide" role="dialog" aria-labelledby="influencerModalTitle" aria-modal="true">
+      <div class="modal__header">
+        <h2 id="influencerModalTitle">Cadastrar influenciador</h2>
+        <button type="button" class="modal__close" id="btnCloseInfluencerModal" aria-label="Fechar">&times;</button>
+      </div>
+
+      <form id="formInfluencer" class="modal__body">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inputInfluencerName">Nome</label>
+            <input type="text" id="inputInfluencerName" class="input" placeholder="Ex: Maria Silva" required>
+          </div>
+          <div class="form-group">
+            <label for="inputInfluencerEmail">Email</label>
+            <input type="email" id="inputInfluencerEmail" class="input" placeholder="Ex: maria@email.com" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inputInfluencerTiktok">Link do TikTok</label>
+          <input type="url" id="inputInfluencerTiktok" class="input" placeholder="Ex: https://tiktok.com/@maria" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="selectInfluencerLang">Idioma</label>
+            <select id="selectInfluencerLang" class="select" required>
+              <option value="pt">Português</option>
+              <option value="en">Inglês</option>
+              <option value="fr">Francês</option>
+              <option value="es">Espanhol</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inputInfluencerViews">Média de views</label>
+            <input type="text" id="inputInfluencerViews" class="input" placeholder="Ex: 10k, 100k, 1M" required>
+            <span class="hint">Use <code>k</code> para mil e <code>M</code> para milhão.</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="selectInfluencerProfile">Tipo de perfil</label>
+          <select id="selectInfluencerProfile" class="select" required>
+            <option value="individual">Individual</option>
+            <option value="grupo">Dupla / Grupo</option>
+          </select>
+        </div>
+
+        <div class="modal__footer">
+          <button type="button" class="btn btn--ghost" id="btnCancelInfluencerModal">Cancelar</button>
+          <button type="submit" class="btn btn--primary">Salvar influenciador</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
